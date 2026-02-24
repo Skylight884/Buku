@@ -76,7 +76,7 @@ class AuthController extends Controller
     }
 
     public function storeRegistration(Request $request)
-    {
+    {  
         $request->validate([
             'nis' => ['required', 'unique:users,nis'],
             'name' => ['required'],
@@ -88,6 +88,8 @@ class AuthController extends Controller
             'role' => ['required']
         ]);
 
+      
+        
         // Ensure NIS is stored as integer in both tables
         $nis = (int) $request->nis;
         

@@ -75,7 +75,29 @@ class AdminController extends Controller
         return redirect()->route('admin.anggota')->with('success', 'Member updated successfully.');
     }
 
-    public function destroy($id)
+    public function destroyAnggota($id)
+{
+    $anggota = Anggota::findOrFail($id);
+    
+    // Check if user has any active transactions
+    $hasTransactions = Transaksi::where('id_anggota', $anggota->id_anggota)->exists();
+    
+    if ($hasTransactions) {
+        return redirect()->back()->with('error', 'Cannot delete member - they have transaction history in the system.');
+    }
+    
+    // Also check if user account exists
+    $user = User::where('nis', $anggota->nis)->first();
+    if ($user) {
+        $user->delete();
+    }
+    
+    $anggota->delete();
+    
+    return redirect()->route('admin.anggota')->with('success', 'Member deleted successfully.');
+}
+
+public function destroy($id)
     {
         $anggota = Anggota::findOrFail($id);
         $anggota->user->delete();

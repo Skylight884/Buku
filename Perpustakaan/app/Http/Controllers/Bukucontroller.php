@@ -64,11 +64,11 @@ class BukuController extends Controller
         return redirect()->route('admin.buku.index')->with('success', 'Book updated successfully.');
     }
 
-    public function destroy($kode_buku)
-    {
-        $buku = Buku::findOrFail($kode_buku);
-        $buku->delete();
+        public function destroy($kode_buku)
+        {
+            $buku = Buku::findOrFail($kode_buku);
+            $buku->delete();
 
-        return redirect()->route('admin.buku.index')->with('success', 'Book deleted successfully.');
-    }
+            return redirect()->route('admin.buku.index')->with('success', 'Book deleted successfully.');
+        }
 }
